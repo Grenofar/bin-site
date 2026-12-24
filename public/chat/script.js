@@ -15,3 +15,6 @@ document.querySelector("#boutonenvoie").addEventListener("click", async () => {
     const donneesage = await reponseage.json();
     deuxiemeresultat.textContent = donneesage.message || donneesage.error;
 });
+const code = crypto.randomUUID().slice(0, 6);
+
+window.location.href = `./discuss/index.html?room=${code}`;
