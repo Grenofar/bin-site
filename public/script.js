@@ -8,10 +8,10 @@ document.querySelector("#bouton").addEventListener("click", async () => {
     });
 
 const deuxiemechamp = document.querySelector("#age");
-const deuxiemeresultat = document.querySelector("#resultat");
+const deuxiemeresultat = document.querySelector("#resultats");
 
-document.querySelector("#boutonenvoie").addEvenetListener("click", async () => {
-    const reponseage = await fetch('/api/seconde?age=${encodeURICompenent(champ.value)}'); 
-    const doneesage = await reponse.json();
-    resultats.textContent = doneesage.message;
-    });
+document.querySelector("#boutonenvoie").addEventListener("click", async () => {
+    const reponseage = await fetch(`/api/seconde?age=${encodeURIComponent(deuxiemechamp.value)}`);
+    const donneesage = await reponseage.json();
+    deuxiemeresultat.textContent = donneesage.message;
+});
