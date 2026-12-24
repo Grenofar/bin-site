@@ -1,63 +1,35 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+    console.log("CHAT JS CHARGÉ");
 
-    const creer = document.querySelector("#creer");
-    const rejoindre = document.querySelector("#rej");
-    const champCode = document.querySelector("#coderej");
-    const erreur = document.querySelector("#erreur");
+    const creer = document.getElementById("creer");
+    const rejoindre = document.getElementById("rej");
+    const champCode = document.getElementById("coderej");
 
-    function afficherErreur(texte) {
-        erreur.textContent = texte;
+    if (!creer || !rejoindre || !champCode) {
+        console.error("Éléments HTML introuvables");
+        return;
     }
 
-    // Créer une discussion
     creer.addEventListener("click", () => {
+        console.log("Clic sur créer détecté");
 
-        afficherErreur("");
+        const code = crypto.randomUUID().slice(0, 8);
 
-        let code;
-
-        if (crypto.randomUUID) {
-            code = crypto.randomUUID().slice(0, 8);
-        } else {
-            code = Math.random().toString(36).slice(2, 10);
-        }
-
-        window.location.assign(
-            "/chat/discuss/index.html?room=" +
-            encodeURIComponent(code)
-        );
+        window.location.href =
+            "/chat/discuss/index.html?room=" + code;
     });
 
-    // Rejoindre une discussion
-    function rejoindreSalon() {
-
+    rejoindre.addEventListener("click", () => {
         const code = champCode.value.trim();
 
-        afficherErreur("");
-
-        if (!code) {
-            afficherErreur("Entre un code de session !");
-            return;
-        }
-
         if (!/^[a-zA-Z0-9_-]{1,50}$/.test(code)) {
-            afficherErreur("Code de session invalide !");
+            alert("Code invalide !");
             return;
         }
 
-        window.location.assign(
+        window.location.href =
             "/chat/discuss/index.html?room=" +
-            encodeURIComponent(code)
-        );
-    }
-
-    rejoindre.addEventListener("click", rejoindreSalon);
-
-    champCode.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-            rejoindreSalon();
-        }
+            encodeURIComponent(code);
     });
-
 });
