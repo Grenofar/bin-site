@@ -1,20 +1,37 @@
-const champ = document.querySelector("#prenom");
-const resultat = document.querySelector("#resultat");
 
-document.querySelector("#bouton").addEventListener("click", async () => {
-    const reponse = await fetch(`/api/bonjour?prenom=${encodeURIComponent(champ.value)}`);
-    const donnees = await reponse.json();
-    resultat.textContent = donnees.message || donnees.error;
-    });
+const creer = document.querySelector("#creer");
+const rejoindre = document.querySelector("#rej");
+const champCode = document.querySelector("#coderej");
 
-const deuxiemechamp = document.querySelector("#age");
-const deuxiemeresultat = document.querySelector("#resultats");
+// Créer une nouvelle discussion
+creer.addEventListener("click", () => {
+    const code = crypto.randomUUID().slice(0, 8);
 
-document.querySelector("#boutonenvoie").addEventListener("click", async () => {
-    const reponseage = await fetch(`/api/seconde?age=${encodeURIComponent(deuxiemechamp.value)}`);
-    const donneesage = await reponseage.json();
-    deuxiemeresultat.textContent = donneesage.message || donneesage.error;
+    window.location.href =
+        `./discuss/index.html?room=${encodeURIComponent(code)}`;
 });
-const code = crypto.randomUUID().slice(0, 6);
 
-window.location.href = `./discuss/index.html?room=${code}`;
+// Rejoindre une discussion existante
+rejoindre.addEventListener("click", () => {
+    const code = champCode.value.trim();
+
+    if (!code) {
+        alert("Entre un code de session !");
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_-]{1,50}$/.test(code)) {
+        alert("Code de session invalide !");
+        return;
+    }
+
+    window.location.href =
+        `./discuss/index.html?room=${encodeURIComponent(code)}`;
+});
+
+// Rejoindre avec la touche Entrée
+champCode.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        rejoindre.click();
+    }
+});

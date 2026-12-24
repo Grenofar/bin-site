@@ -1,46 +1,72 @@
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+import asyncio
+import re
 
 app = FastAPI()
 
 rooms = {}
+rooms_lock = asyncio.Lock()
 
 
 @app.get("/api/bonjour")
-def bonjour(prenom: str = "inconnu"):
+async def bonjour(prenom: str = "inconnu"):
     if not prenom.isalpha():
         return {"error": "Entre uniquement des lettres"}
+
     return {"message": f"Bonjour {prenom} !"}
 
 
 @app.get("/api/seconde")
-def seconde(age: str = "inconnu"):
+async def seconde(age: str = "inconnu"):
     if not age.isdigit():
         return {"error": "Entre uniquement des chiffres"}
+
     return {"message": f"Tu as {age}"}
 
 
 @app.websocket("/ws/{room}")
 async def chat(websocket: WebSocket, room: str):
-    if room not in rooms:
-        rooms[room] = []
 
-    if len(rooms[room]) >= 2:
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,50}", room):
         await websocket.close(code=1008)
         return
 
     await websocket.accept()
-    rooms[room].append(websocket)
+
+    async with rooms_lock:
+        if room not in rooms:
+            rooms[room] = []
+
+        if len(rooms[room]) >= 2:
+            await websocket.close(code=1008)
+            return
+
+        rooms[room].append(websocket)
 
     try:
         while True:
             message = await websocket.receive_text()
 
-            for user in rooms[room]:
-                await user.send_text(message)
+            if not message.strip():
+                continue
+
+            async with rooms_lock:
+                users = list(rooms.get(room, []))
+
+            for user in users:
+                try:
+                    await user.send_text(message)
+                except Exception:
+                    pass
 
     except WebSocketDisconnect:
-        rooms[room].remove(websocket)
+        pass
 
-        if len(rooms[room]) == 0:
-            del rooms[room]
+    finally:
+        async with rooms_lock:
+            if room in rooms and websocket in rooms[room]:
+                rooms[room].remove(websocket)
+
+            if room in rooms and not rooms[room]:
+                del rooms[room]
