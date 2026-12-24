@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     console.log("CHAT JS CHARGÉ");
 
@@ -14,7 +13,10 @@ document.addEventListener("DOMContentLoaded", () => {
     creer.addEventListener("click", () => {
         console.log("Clic sur créer détecté");
 
-        const code = crypto.randomUUID().slice(0, 8);
+        const code = Array.from(
+            crypto.getRandomValues(new Uint8Array(4)),
+            (n) => n.toString(16).padStart(2, "0")
+        ).join("");
 
         window.location.href =
             "/chat/discuss/index.html?room=" + code;

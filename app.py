@@ -1,5 +1,6 @@
-
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 import asyncio
 import re
 
@@ -22,7 +23,7 @@ async def seconde(age: str = "inconnu"):
     if not age.isdigit():
         return {"error": "Entre uniquement des chiffres"}
 
-    return {"message": f"Tu as {age}"}
+    return {"message": f"Tu as {age} ans"}
 
 
 @app.websocket("/ws/{room}")
@@ -70,3 +71,7 @@ async def chat(websocket: WebSocket, room: str):
 
             if room in rooms and not rooms[room]:
                 del rooms[room]
+
+
+# Toujours à la fin : sinon "/" passe avant les routes /api et /ws
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "public", html=True), name="public")

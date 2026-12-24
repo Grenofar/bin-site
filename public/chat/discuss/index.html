@@ -1,43 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Discussion privée</title>
-
-    <link rel="stylesheet" href="/chat/style.css">
-    <script src="/chat/script.js" defer></script>
+    <link rel="stylesheet" href="/chat/discuss/style.css">
+    <script src="/chat/discuss/script.js" defer></script>
 </head>
 <body>
-
-    <main style="
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        justify-content:center;
-        min-height:80vh;
-    ">
+    <main style="display: flex; flex-direction: column; align-items: center;">
         <h1>Discussion privée</h1>
-        <p>Nouvelle discussion</p>
+        <p id="room-code">Connexion...</p>
 
-        <button id="creer" type="button">
-            Créer
-        </button>
+        <div id="chatspace" style="width: 90%; max-width: 500px; height: 50vh; overflow-y: auto; border: 1px solid grey; border-radius: 10px;"></div>
 
-        <input
-            id="coderej"
-            type="text"
-            placeholder="Code de session"
-            autocomplete="off"
-        >
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+            <input id="message" type="text" placeholder="Votre message" autocomplete="off">
+            <button id="envoyer" type="button">Envoyer</button>
+        </div>
 
-        <button id="rej" type="button">
-            REJOINDRE
-        </button>
-
-        <p id="erreur" role="alert"></p>
+        <a href="/chat/" style="color: white; margin-top: 10px;">Retour</a>
     </main>
-
 </body>
 </html>
