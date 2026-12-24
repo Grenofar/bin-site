@@ -2,6 +2,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 import asyncio
+import os
 import re
 
 app = FastAPI()
@@ -73,5 +74,7 @@ async def chat(websocket: WebSocket, room: str):
                 del rooms[room]
 
 
-# Toujours à la fin : sinon "/" passe avant les routes /api et /ws
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "public", html=True), name="public")
+# En local seulement : sur Vercel, le dossier public/ est servi automatiquement
+public = Path(__file__).parent / "public"
+if not os.environ.get("VERCEL") and public.is_dir():
+    app.mount("/", StaticFiles(directory=public, html=True), name="public")
