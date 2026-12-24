@@ -3,7 +3,7 @@ app = FastAPI()
 
 @app.get("/api/bonjour")
 def bonjour(prenom: str = "inconnu"):
-    if not age.isalpha():
+    if not prenom.isalpha():
        return{"error": "Entre uniquement des lettres"}
     return {"message": f"Bonjour {prenom} !"}
     
