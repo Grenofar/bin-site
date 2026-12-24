@@ -1,6 +1,6 @@
-from fastapi import fastapi
-app = FastAPU()
+from fastapi import fastAPI
+app = FastAPI()
 
 @app.get("/api/bonjour")
 def bonjour(prenom: str = "inconnu"):
-    return {"message": f"Bonjour"}
+    return {"message": f"Bonjour {prenom} !"}
