@@ -1,37 +1,63 @@
 
-const creer = document.querySelector("#creer");
-const rejoindre = document.querySelector("#rej");
-const champCode = document.querySelector("#coderej");
+document.addEventListener("DOMContentLoaded", () => {
 
-// Créer une nouvelle discussion
-creer.addEventListener("click", () => {
-    const code = crypto.randomUUID().slice(0, 8);
+    const creer = document.querySelector("#creer");
+    const rejoindre = document.querySelector("#rej");
+    const champCode = document.querySelector("#coderej");
+    const erreur = document.querySelector("#erreur");
 
-    window.location.href =
-        `./discuss/index.html?room=${encodeURIComponent(code)}`;
-});
-
-// Rejoindre une discussion existante
-rejoindre.addEventListener("click", () => {
-    const code = champCode.value.trim();
-
-    if (!code) {
-        alert("Entre un code de session !");
-        return;
+    function afficherErreur(texte) {
+        erreur.textContent = texte;
     }
 
-    if (!/^[a-zA-Z0-9_-]{1,50}$/.test(code)) {
-        alert("Code de session invalide !");
-        return;
+    // Créer une discussion
+    creer.addEventListener("click", () => {
+
+        afficherErreur("");
+
+        let code;
+
+        if (crypto.randomUUID) {
+            code = crypto.randomUUID().slice(0, 8);
+        } else {
+            code = Math.random().toString(36).slice(2, 10);
+        }
+
+        window.location.assign(
+            "/chat/discuss/index.html?room=" +
+            encodeURIComponent(code)
+        );
+    });
+
+    // Rejoindre une discussion
+    function rejoindreSalon() {
+
+        const code = champCode.value.trim();
+
+        afficherErreur("");
+
+        if (!code) {
+            afficherErreur("Entre un code de session !");
+            return;
+        }
+
+        if (!/^[a-zA-Z0-9_-]{1,50}$/.test(code)) {
+            afficherErreur("Code de session invalide !");
+            return;
+        }
+
+        window.location.assign(
+            "/chat/discuss/index.html?room=" +
+            encodeURIComponent(code)
+        );
     }
 
-    window.location.href =
-        `./discuss/index.html?room=${encodeURIComponent(code)}`;
-});
+    rejoindre.addEventListener("click", rejoindreSalon);
 
-// Rejoindre avec la touche Entrée
-champCode.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        rejoindre.click();
-    }
+    champCode.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            rejoindreSalon();
+        }
+    });
+
 });

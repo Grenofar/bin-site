@@ -1,29 +1,43 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bin grnfr</title>
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="script.js" defer></script>
+    <title>Discussion privée</title>
 
-
+    <link rel="stylesheet" href="/chat/style.css">
+    <script src="/chat/script.js" defer></script>
 </head>
 <body>
-<p id="room-code"></p><div id="chatspace" style="
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    border: 2px solid white;
-    border-radius: 10px;
-    padding: 10px;
-    height: 400px;
-    overflow-y: auto;
-"></div><div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
 
-<input placeholder="Ecrit ton message" id="message" style="border-radius: 10px; padding: 5px 50px; background-color: grey;border-color: black; margin-top: 10px;" type="text">
-<button id="envoyer" style="background-color: blue;color: white; border-radius: 10px;border-color: black;margin-top: 10px;padding: 5px 100px;">envoyer</button>
-</div>
+    <main style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        min-height:80vh;
+    ">
+        <h1>Discussion privée</h1>
+        <p>Nouvelle discussion</p>
+
+        <button id="creer" type="button">
+            Créer
+        </button>
+
+        <input
+            id="coderej"
+            type="text"
+            placeholder="Code de session"
+            autocomplete="off"
+        >
+
+        <button id="rej" type="button">
+            REJOINDRE
+        </button>
+
+        <p id="erreur" role="alert"></p>
+    </main>
+
 </body>
-</html> 
+</html>
