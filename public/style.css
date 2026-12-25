@@ -3,3 +3,11 @@ body {
     color: white;
     font-family: sans-serif;
 }
+.sur{
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.sur:hover {
+    transform: scale(1.1);
+}

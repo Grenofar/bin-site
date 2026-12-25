@@ -1,0 +1,13 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: sans-serif;
+}
+.appel{
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.appel:hover {
+    transform: scale(1.1);
+}

@@ -10,6 +10,10 @@ app = FastAPI()
 rooms = {}
 rooms_lock = asyncio.Lock()
 
+@app.get("/api/trainjs")
+def salut(nom:str):
+    return{"message": f"Salut"}
+
 
 @app.get("/api/bonjour")
 async def bonjour(prenom: str = "inconnu"):
