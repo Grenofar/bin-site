@@ -4,6 +4,6 @@ appel.onclick = async () => {
 }
 
 verif.onclick = async () => {
-    const r =await fetch('api/trainvde?text')
+    const r =await fetch('/api/trainvde?text=' + text.value)
     entree.textContent = (await r.json()).message;
 }
