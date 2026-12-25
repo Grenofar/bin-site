@@ -12,7 +12,11 @@ rooms_lock = asyncio.Lock()
 
 @app.get("/api/trainjs")
 def salut(nom:str):
-    return{"message": f"Salut"}
+    return{"message": f"Salut, le backend heberge dans le serveur a bien repondu "}
+
+@app.get("api/trainvde")
+def rep(text:str):
+    return{"message": f"Tu a ecris {text}."}
 
 
 @app.get("/api/bonjour")
